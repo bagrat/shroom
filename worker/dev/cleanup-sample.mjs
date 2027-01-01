@@ -68,7 +68,7 @@ for (const { title, facts: x } of videos) {
 for (const f of FORMULAS) {
   const picked = videos.map((v) => ({ ...v, verdict: cleanupScore(v.facts, f, NOW) })).filter((v) => v.verdict.candidate).sort((a, b) => b.verdict.score - a.verdict.score);
   const freed = picked.reduce((a, v) => a + v.facts.bytes, 0);
-  out.push("", `### ${f}: ${picked.length} suggested, frees ${gb(freed)} — saves ${usd(monthlySaving(total, freed))} a month (${usd(freed / 1e9 * 0.015)} at list price)`, "");
+  out.push("", `### ${f}: ${picked.length} suggested, frees ${gb(freed)} — saves ${usd(monthlySaving(total, freed))} a month (${usd(freed / 1e9 * 0.0185)} at list price)`, "");
   for (const v of picked) out.push(`- **${v.title}** (${gb(v.facts.bytes)}) — ${f === "fading-cost" ? costLine(v.verdict.reason) : line(v.verdict.reason)}`);
 }
 

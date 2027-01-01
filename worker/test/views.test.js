@@ -177,8 +177,8 @@ describe("the record's arithmetic", () => {
 
   it("what deleting saves is nothing inside the free 10 GB, and the list price past it", () => {
     expect(monthlySaving(8e9, 2e9)).toBe(0);
-    expect(monthlySaving(12e9, 1e9)).toBeCloseTo(0.015);
-    expect(monthlySaving(11e9, 3e9)).toBeCloseTo(0.015);
+    expect(monthlySaving(12e9, 1e9)).toBeCloseTo(0.0185);
+    expect(monthlySaving(11e9, 3e9)).toBeCloseTo(0.0185);
     expect(BYTES_PER_SEC * 3600 * 3).toBeCloseTo(10e9, -6);
   });
 });
@@ -241,7 +241,7 @@ describe("the scores", () => {
   it("cost: only what costs a cent a month or more, and draws under a play a month", () => {
     expect(cleanupScore(facts({ durationSec: 120 }), "cost", NOW).candidate).toBe(false);
     expect(cleanupScore(facts({ durationSec: 1800 }), "cost", NOW)).toMatchObject({ candidate: true, reason: { code: "big-and-quiet" } });
-    expect(cleanupScore(facts({ durationSec: 1800, bytes: 4e9 }), "cost", NOW).reason.usdPerMonth).toBeCloseTo(0.06);
+    expect(cleanupScore(facts({ durationSec: 1800, bytes: 4e9 }), "cost", NOW).reason.usdPerMonth).toBeCloseTo(0.074);
   });
 
   it("gravity: a year-old video with a handful of plays sinks; a month-old popular one doesn't", () => {

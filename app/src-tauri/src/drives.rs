@@ -2775,7 +2775,7 @@ fn cleanup_drive(d: &Drive) -> Result<(), String> {
     d.check("the one played today and the tiny one aren't suggested", !cleanup_titles(&s).iter().any(|t| t.contains("502") || t.contains("Standup")), format!("{:?}", cleanup_titles(&s)));
     d.check("the intro: deleting all three brings the space back inside the free 10 GB", v.intro.as_deref() == Some("These might be worth deleting: rarely watched lately, and taking real room. Deleting all three frees 6.4 GB and brings your space back inside Cloudflare's free 10 GB."), format!("{:?}", v.intro));
     let metas: Vec<String> = v.rows.iter().map(|r| r.meta.clone()).collect();
-    d.check("each row: its size, its cost a month, and why", metas[0].ends_with("3.2 GB · 5¢ a month · Watched 4 times, the last 10 months ago") && metas[1].ends_with("1.8 GB · 3¢ a month · Nobody has watched it") && metas[2].contains("1.4 GB · 2¢ a month · Watched twice, stopped early"), metas.join(" / "));
+    d.check("each row: its size, its cost a month, and why", metas[0].ends_with("3.2 GB · 6¢ a month · Watched 4 times, the last 10 months ago") && metas[1].ends_with("1.8 GB · 3¢ a month · Nobody has watched it") && metas[2].contains("1.4 GB · 3¢ a month · Watched twice, stopped early"), metas.join(" / "));
     d.check("Delete is red text, Delete all three… too (law 9)", v.rows[0].buttons.iter().any(|b| b.label == "Delete" && b.style == Style::RedText) && v.delete_all.as_ref().is_some_and(|b| b.label == "Delete all three…" && b.style == Style::RedText), "styles");
     d.after(3000);
 

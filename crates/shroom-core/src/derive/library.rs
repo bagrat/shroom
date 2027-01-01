@@ -223,7 +223,7 @@ pub fn deletable(w: &World, recs: &[RecId]) -> Vec<RecId> {
 
 /// Cloudflare's free storage: past it, a GB-month costs `CENTS_PER_GB_MONTH`.
 const FREE_BYTES: u64 = 10_000_000_000;
-const CENTS_PER_GB_MONTH: f64 = 1.5;
+const CENTS_PER_GB_MONTH: f64 = 1.85;
 
 /// Pinned (N75): as asked while the write runs, else as it landed, else as the record has it.
 pub fn pinned(w: &World, rec: &RecId) -> bool {

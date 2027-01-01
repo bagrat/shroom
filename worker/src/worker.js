@@ -181,7 +181,7 @@ export const STALL_SECONDS = 120;
 export const IFACE = 2;
 /** The version of the app that deploys this file — the same as the app's own
  * (`app/src-tauri/tauri.conf.json`, held equal by a shroom-cloud test). */
-export const VERSION = "0.1.36";
+export const VERSION = "0.1.37";
 
 const ID = /^[A-Za-z0-9_-]{16}$/;
 const HLS_JS_KEY = ".shroom/player/hls.min.js";
@@ -3611,9 +3611,9 @@ const playsSince = (rec, fromMs) => Object.entries(rec?.days ?? {}).reduce((a, [
 // ───────── the scores ─────────
 
 /** What a GB-month of R2 costs, and the free space, as Cloudflare lists them (Standard
- * storage, 2026-10). The landing's “about 5 cents per hour of video” is this price at the
+ * storage, 2027-01). The landing's “about 6 cents per hour of video” is this price at the
  * byte rate below. */
-export const R2_PRICE = { usdPerGbMonth: 0.015, freeGb: 10 };
+export const R2_PRICE = { usdPerGbMonth: 0.0185, freeGb: 10 };
 /** Bytes a second of video takes in the bucket — the stream and its single-file copy at
  * Normal — when the record doesn't say: the FAQ's “about three hours … in the free tier”. */
 export const BYTES_PER_SEC = Math.round(10e9 / (3 * 3600));
@@ -3625,7 +3625,7 @@ export const CLEANUP_GRACE_DAYS = 14;
 export const FORMULAS = ["fading-cost", "idle", "fading", "cost", "gravity"];
 /** fading-cost's two gates: what's left of its plays (a 30-day half-life, each weighted by
  * how far it was watched) is under a quarter of one fresh full watch, and it takes at least
- * a cent a month at list price (≈ 0.67 GB, about 12 minutes at Normal). */
+ * a cent a month at list price (≈ 0.54 GB, about 10 minutes at Normal). */
 export const FADING_COST = { halfLifeDays: 30, heatBelow: 0.25, usdAtLeast: 0.01 };
 
 /** A video's facts, as the scores read them.

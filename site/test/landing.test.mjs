@@ -211,18 +211,18 @@ describe("the landing", () => {
   });
 
   it("works the price out the page's way, in dollars, and opens at $0.00 (N86)", () => {
-    // About 10 GB per three hours at Normal (the FAQ), $0.015 a GB-month past Cloudflare's free
+    // About 10 GB per three hours at Normal (the FAQ), $0.0185 a GB-month past Cloudflare's free
     // 10 GB (B212), 30 days as a month.
     const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n");
-    assert.match(script, /var HOURS = \[0\.5, 1, 2, 3, 5, 10, 20, 30, 50, 100\], GB_PER_HOUR = 10 \/ 3, FREE_GB = 10, USD_PER_GB = 0\.015;/);
+    assert.match(script, /var HOURS = \[0\.5, 1, 2, 3, 5, 10, 20, 30, 50, 100\], GB_PER_HOUR = 10 \/ 3, FREE_GB = 10, USD_PER_GB = 0\.0185;/);
     assert.match(script, /cost\.textContent = "\$" \+ usd\.toFixed\(2\);/, "dollars, never cents (Bagrat, 2026-10-24)");
-    const month = (hours, months) => Math.max(0, hours * months * 10 / 3 - 10) * 0.015;
+    const month = (hours, months) => Math.max(0, hours * months * 10 / 3 - 10) * 0.0185;
     assert.match(html, /<b id="cost" class="free">\$0\.00<\/b>/, "an hour, kept 30 days: $0.00");
     assert.equal(month(1, 1), 0);
-    assert.equal(month(1, 12).toFixed(2), "0.45");
+    assert.equal(month(1, 12).toFixed(2), "0.55");
     // The team's line: 20 hours a month.
-    assert.equal(month(20, 1).toFixed(2), "0.85");
-    assert.equal(month(20, 12).toFixed(2), "11.85");
+    assert.equal(month(20, 1).toFixed(2), "1.05");
+    assert.equal(month(20, 12).toFixed(2), "14.61");
     assert.doesNotMatch(html, /¢/, "no cents anywhere on the page");
     assert.match(html, /\.price \.live \{ display: none; \}/, "without script the controls stay hidden and the opening reading shows");
   });

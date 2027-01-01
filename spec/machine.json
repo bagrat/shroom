@@ -2810,17 +2810,17 @@
      "text": "a month",
      "role": "other",
      "copy": "ratified",
-     "note": "Beside the price, a large figure in dollars, never cents (Bagrat, 2026-10-24: “93¢” can read as 93 dollars): “$0.00” in frost while inside Cloudflare's free 10 GB, else “$0.45”, “$11.85” and so on. The figure varies, so it isn't a said-line. Approved by Bagrat with the board “Bento A, aligned” (2026-10-25).",
+     "note": "Beside the price, a large figure in dollars, never cents (Bagrat, 2026-10-24: “93¢” can read as 93 dollars): “$0.00” in frost while inside Cloudflare's free 10 GB, else “$0.55”, “$14.61” and so on. The figure varies, so it isn't a said-line. Approved by Bagrat with the board “Bento A, aligned” (2026-10-25).",
      "cites": [
       "N86"
      ],
      "id": "landing.a-month"
     },
     {
-     "text": "A team of 20, an hour each a month: $0.85 with 30-day cleanup, $11.85 kept a year.",
+     "text": "A team of 20, an hour each a month: $1.05 with 30-day cleanup, $14.61 kept a year.",
      "role": "line",
      "copy": "ratified",
-     "note": "The price box's last line, in place of a note on Cloudflare's free 10 GB (Bagrat, 2026-10-24: he liked the box and asked for the team line there; earlier he chose a team row at an hour each). 20 hours a month is about 67 GB: $0.85 a month with 30-day cleanup; kept a year, 800 GB: $11.85. Approved by Bagrat with the board “Bento A, aligned” (2026-10-25).",
+     "note": "The price box's last line, in place of a note on Cloudflare's free 10 GB (Bagrat, 2026-10-24: he liked the box and asked for the team line there; earlier he chose a team row at an hour each). 20 hours a month is about 67 GB: $1.05 a month with 30-day cleanup; kept a year, 800 GB: $14.61. Approved by Bagrat with the board “Bento A, aligned” (2026-10-25).",
      "cites": [
       "N86"
      ],
@@ -3727,7 +3727,7 @@
    "entry": "Any of: a first launch on a Mac with no space (the installer's launch); the tray click in idle-unprovisioned (N21); or, designed 2026-09-30 (N41), a launch the user did themselves while unprovisioned, which acts as a tray click.",
    "said": [
     {
-     "text": "shroom records your screen and hands you a link to share — no account with us, no subscription. Your videos live in your own Cloudflare storage: free for about three hours of video, and pennies after that — about 30 hours for $1.50 a month.",
+     "text": "shroom records your screen and hands you a link to share — no account with us, no subscription. Your videos live in your own Cloudflare storage: free for about three hours of video, and pennies after that — about 30 hours for $1.85 a month.",
      "role": "line",
      "copy": "ratified",
      "note": "First paragraph. The source wraps are joined with spaces. 'shroom' is bold and 'your own' is italic. 'storage' (the landing says 'account') and the numerals ('30 hours') are deliberate two-register choices: don't make them uniform (N12).",
@@ -10373,7 +10373,7 @@
      "note": "N79: its own row in the plan's card, right under “Cloudflare billing set up”, on owner-class Macs (the bill is theirs, N68), moved from Your videos. Bagrat, 2026-10-25."
     },
     {
-     "text": "34 GB — about 36¢ a month past Cloudflare's free 10 GB",
+     "text": "34 GB — about 44¢ a month past Cloudflare's free 10 GB",
      "role": "status",
      "copy": "ratified",
      "note": "Past the free 10 GB; the size and the cents vary (B212).",
@@ -14404,7 +14404,7 @@
      "id": "library-cleanup.library"
     },
     {
-     "text": "These might be worth deleting: rarely watched lately, and taking real room. Deleting all six frees 11 GB — about 17¢ a month off your Cloudflare bill.",
+     "text": "These might be worth deleting: rarely watched lately, and taking real room. Deleting all six frees 11 GB — about 20¢ a month off your Cloudflare bill.",
      "role": "line",
      "copy": "ratified",
      "note": "Past the free 10 GB. The count varies (a word up to nine, Law 16), and so do the size and the cents. Two read 'Deleting both', one 'Deleting it'.",
@@ -14432,10 +14432,10 @@
      "id": "library-cleanup.member-frees"
     },
     {
-     "text": "5¢ a month",
+     "text": "6¢ a month",
      "role": "line",
      "copy": "ratified",
-     "note": "A row's cost, after its size, only when the space is past Cloudflare's free 10 GB and never on a member's Mac (N68 (8)). The cents vary: the row's size at the list price, $0.015 a GB-month, rounded, at least 1¢ (B212).",
+     "note": "A row's cost, after its size, only when the space is past Cloudflare's free 10 GB and never on a member's Mac (N68 (8)). The cents vary: the row's size at the list price, $0.0185 a GB-month, rounded, at least 1¢ (B212).",
      "id": "library-cleanup.cost-a-month"
     },
     {

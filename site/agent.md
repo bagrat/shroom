@@ -5,7 +5,7 @@ means the person you're helping and “we” means shroom.
 
 Record. Share. Pay-as-you-go.
 
-A team of 20, an hour each a month: $0.85 with 30-day cleanup, $11.85 kept a year.
+A team of 20, an hour each a month: $1.05 with 30-day cleanup, $14.61 kept a year.
 
 - Your videos live in your own Cloudflare account
 - You pay only Cloudflare, for the storage
