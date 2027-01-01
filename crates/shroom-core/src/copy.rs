@@ -144,7 +144,7 @@ pub fn quit_anyway() -> String { "Quit anyway".into() }
 
 // ── the welcome (Region 1) ──
 pub fn welcome_what() -> String {
-    "shroom records your screen and hands you a link to share — no account with us, no subscription. Your videos live in your own Cloudflare storage: free for about three hours of video, and pennies after that — about 30 hours for $1.50 a month.".into()
+    "shroom records your screen and hands you a link to share — no account with us, no subscription. Your videos live in your own Cloudflare storage: free for about three hours of video, and pennies after that — about 30 hours for $1.85 a month.".into()
 }
 /// The first paragraph's ratified emphasis: “shroom” bold, “your own” italic.
 pub const WELCOME_WHAT_MARKS: &[(&str, crate::scene::Em)] = &[("shroom", crate::scene::Em::Strong), ("your own", crate::scene::Em::Em)];
@@ -440,7 +440,7 @@ pub fn size(bytes: u64) -> String {
     if tenths % 10 == 0 { format!("{} GB", tenths / 10) } else { format!("{}.{} GB", tenths / 10, tenths % 10) }
 }
 
-/// Money a month, as the suggestions say it: “17¢”, “$1.35”.
+/// Money a month, as the suggestions say it: “20¢”, “$1.35”.
 pub fn money(cents: u64) -> String {
     if cents < 100 { format!("{cents}¢") } else { format!("${}.{:02}", cents / 100, cents % 100) }
 }
@@ -1295,11 +1295,11 @@ pub fn registry() -> Vec<(&'static str, String)> {
         ("library", not_now()),
         ("library-cleanup", cleanup_title()),
         ("library-cleanup", cleanup_back()),
-        ("library-cleanup", cleanup_saves(6, 11_000_000_000, 17)),
+        ("library-cleanup", cleanup_saves(6, 11_000_000_000, 20)),
         ("library-cleanup", cleanup_inside_free(6, 5_000_000_000)),
         ("library-cleanup", cleanup_back_inside(6, 3_000_000_000)),
         ("library-cleanup", cleanup_frees(6, 11_000_000_000)),
-        ("library-cleanup", row_cost(5)),
+        ("library-cleanup", row_cost(6)),
         ("library-cleanup", cleanup_reason(4, 300, false)),
         ("library-cleanup", cleanup_reason(0, 45, false)),
         ("library-cleanup", open_page()),
@@ -1368,7 +1368,7 @@ pub fn registry() -> Vec<(&'static str, String)> {
         ("settings-videos", suggest_cleanup()),
         ("settings-videos", suggest_cleanup_hint()),
         ("settings-space", space_used()),
-        ("settings-space", space_used_past(34_000_000_000, 36)),
+        ("settings-space", space_used_past(34_000_000_000, 44)),
         ("settings-space", space_used_free(8_200_000_000)),
         ("settings-general", updates()),
         ("settings-general", up_to_date("1.2.0")),

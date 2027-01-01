@@ -155,10 +155,10 @@ fn the_library_says_so_in_one_line_and_review_opens_the_view() {
     assert_eq!(v.title, "Suggested to clean up");
     assert_eq!(v.back.label, "‹ Library");
     assert_eq!(titles(&r.scene), ["Code walkthrough: billing service", "Customer call recap (Acme)", "Q3 roadmap walkthrough"], "the space's order: costliest per remaining play first");
-    assert_eq!(v.rows[0].meta, format!("{} · 3.2 GB · 5¢ a month · Watched 4 times, the last 10 months ago", shroom_core::copy::day(Wall(NOW - 380 * DAY), 0)));
+    assert_eq!(v.rows[0].meta, format!("{} · 3.2 GB · 6¢ a month · Watched 4 times, the last 10 months ago", shroom_core::copy::day(Wall(NOW - 380 * DAY), 0)));
     assert!(v.rows[1].meta.ends_with("1.8 GB · 3¢ a month · Nobody has watched it"));
     assert!(v.rows[2].meta.ends_with("1.3 GB · 2¢ a month · Watched 41 times, the last 4 months ago"));
-    assert_eq!(v.intro.as_deref(), Some("These might be worth deleting: rarely watched lately, and taking real room. Deleting all three frees 6.3 GB — about 9¢ a month off your Cloudflare bill."));
+    assert_eq!(v.intro.as_deref(), Some("These might be worth deleting: rarely watched lately, and taking real room. Deleting all three frees 6.3 GB — about 12¢ a month off your Cloudflare bill."));
     assert_eq!(v.foot.as_deref(), Some("A pinned video is never suggested; unpin it in the Library. Plays are counted in your own Cloudflare account."));
     let all = v.delete_all.clone().unwrap();
     assert_eq!((all.label.as_str(), all.style), ("Delete all three…", Style::RedText), "law 9: red text, never a button");
@@ -315,17 +315,17 @@ fn the_money_line_is_honest_about_the_free_ten_gigabytes() {
         Run::new(w)
     };
     let r = open(three(), 34_000_000_000);
-    assert!(view(&r.scene).intro.as_deref().unwrap().ends_with("frees 6.3 GB — about 9¢ a month off your Cloudflare bill."));
+    assert!(view(&r.scene).intro.as_deref().unwrap().ends_with("frees 6.3 GB — about 12¢ a month off your Cloudflare bill."));
     let costs = |r: &Run| view(&r.scene).rows.iter().map(|row| row.meta.split(" · ").nth(2).unwrap_or_default().to_string()).collect::<Vec<_>>();
-    assert_eq!(costs(&r), ["5¢ a month", "3¢ a month", "2¢ a month"], "past the free 10 GB, each row its own cost: its size at the list price");
+    assert_eq!(costs(&r), ["6¢ a month", "3¢ a month", "2¢ a month"], "past the free 10 GB, each row its own cost: its size at the list price");
     let r = open(three(), 9_000_000_000);
     assert!(view(&r.scene).intro.as_deref().unwrap().ends_with("frees 6.3 GB. Your space is inside Cloudflare's free 10 GB, so this saves nothing yet."));
     assert!(view(&r.scene).rows.iter().all(|row| !row.meta.contains("a month")), "inside the free 10 GB, no row has a cost");
     let r = open(three(), 12_000_000_000);
     assert!(view(&r.scene).intro.as_deref().unwrap().ends_with("frees 6.3 GB and brings your space back inside Cloudflare's free 10 GB."));
-    assert_eq!(costs(&r), ["5¢ a month", "3¢ a month", "2¢ a month"], "partly past: still the size at the list price");
+    assert_eq!(costs(&r), ["6¢ a month", "3¢ a month", "2¢ a month"], "partly past: still the size at the list price");
     let r = open(vec![suggestion("billing", 3_200_000_000, 4, 300)], 34_000_000_000);
-    assert_eq!(view(&r.scene).intro.as_deref(), Some("These might be worth deleting: rarely watched lately, and taking real room. Deleting it frees 3.2 GB — about 5¢ a month off your Cloudflare bill."));
+    assert_eq!(view(&r.scene).intro.as_deref(), Some("These might be worth deleting: rarely watched lately, and taking real room. Deleting it frees 3.2 GB — about 6¢ a month off your Cloudflare bill."));
     assert!(view(&r.scene).delete_all.is_none(), "one suggestion: its own Delete is enough");
     let r = Run::new({
         let mut w = member(library(three(), 6_300_000_000));
@@ -431,11 +431,11 @@ fn space_used_is_in_the_space_tab_on_an_owner_class_mac() {
     // N79 (Bagrat, 2026-10-25): what the space holds and costs sits with the space.
     let r = Run::new(space_tab(library(three(), 34_000_000_000)));
     let b = space(&r.scene);
-    assert_eq!((b.used_label.as_deref(), b.used.as_deref()), (Some("Space used"), Some("34 GB — about 36¢ a month past Cloudflare's free 10 GB")));
+    assert_eq!((b.used_label.as_deref(), b.used.as_deref()), (Some("Space used"), Some("34 GB — about 44¢ a month past Cloudflare's free 10 GB")));
     let r = Run::new(space_tab(library(vec![], 8_200_000_000)));
     assert_eq!(space(&r.scene).used.as_deref(), Some("8.2 GB — inside Cloudflare's free 10 GB"));
     let r = Run::new(space_tab(library(vec![], 134_500_000_000)));
-    assert_eq!(space(&r.scene).used.as_deref(), Some("135 GB — about $1.87 a month past Cloudflare's free 10 GB"));
+    assert_eq!(space(&r.scene).used.as_deref(), Some("135 GB — about $2.30 a month past Cloudflare's free 10 GB"));
     // General carries none of it any more.
     let r = Run::new(on_tab(library(three(), 34_000_000_000), SettingsTab::General));
     assert!(matches!(r.scene.settings.as_ref().unwrap().body.pane, SettingsPane::General(_)));

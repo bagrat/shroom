@@ -53,11 +53,12 @@ Install shroom on my Mac: read https://shroom.am/agent and follow it.
 
 Nothing to us: there's no account with us and no subscription. Your videos live in your own
 Cloudflare account, and Cloudflare charges for storage only. At normal quality, about three
-hours of video fits in Cloudflare's free tier. Beyond that it's about 5 cents per hour of
+hours of video fits in Cloudflare's free tier. Beyond that it's about 6 cents per hour of
 video per month. Delete old videos and the bill goes down. Cloudflare doesn't charge for
-people watching.
+people watching. Cloudflare accounts opened before 2027 keep the previous storage rate
+until March 15, 2027.
 
-A team of 20, an hour each a month: $0.85 with 30-day cleanup, $11.85 kept a year.
+A team of 20, an hour each a month: $1.05 with 30-day cleanup, $14.61 kept a year.
 [Try your own numbers](https://shroom.am).
 
 ## Why shroom?
